@@ -216,7 +216,7 @@
           };
 
           services.ojuny-login-splash = {
-            enable = lib.mkDefault true;
+            enable = cfg.splash.enable;
             package = lib.mkDefault loginSplash;
             seconds = cfg.splash.seconds;
             showOnRebuild = cfg.splash.showOnRebuild;

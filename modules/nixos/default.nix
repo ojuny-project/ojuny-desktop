@@ -54,7 +54,6 @@
     loginSplash = pkgs.callPackage "${inputs.ojuny-login-splash}/nix/package.nix" {
       assets = loginSplashAssets;
     };
-    loginSplashHelpers = import "${inputs.ojuny-login-splash}/nix/helpers.nix" { inherit pkgs; };
     splashQuit = pkgs.writeShellApplication {
       name = "ojuny-splash-quit";
       runtimeInputs = [
@@ -157,9 +156,21 @@
     });
   in
   {
-    imports = [ self.modules.nixos.ojuny-desktop-options ];
+    imports = [
+      self.modules.nixos.ojuny-desktop-options
+      inputs.ojuny-login-splash.nixosModules.default
+    ];
 
     config = lib.mkIf cfg.enable ({
+      services.ojuny-login-splash = {
+        enable = cfg.splash.enable;
+        package = loginSplash;
+        seconds = cfg.splash.seconds;
+        showOnRebuild = cfg.splash.showOnRebuild;
+        fadeIn = cfg.splash.fadeIn;
+        fadeOut = cfg.splash.fadeOut;
+      };
+
       desktop.ojuny.dux.plugins = lib.mkMerge [
         pluginDefaults.module
         (lib.mkIf cfg.dankMenu.enable {
@@ -297,7 +308,7 @@
         userWallpapers = wallpaperSet.userWallpapers;
       };
 
-      environment.systemPackages = [ ojuny.mango ojuny.mangoWrapper ojuny.snap ojuny.configLinker splashQuit loginSplash loginSplashHelpers.start loginSplashHelpers.stop ] ++ cfg.defaultApps;
+      environment.systemPackages = [ ojuny.mango ojuny.mangoWrapper ojuny.snap ojuny.configLinker splashQuit loginSplash ] ++ cfg.defaultApps;
 
       environment.etc."ojuny/snap.conf".source = snapConfigFile;
 

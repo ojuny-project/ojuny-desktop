@@ -106,6 +106,11 @@ in
     enable = mkEnableOption "Ojuny Desktop (mangoWM + Dux Modular Shell)";
 
     splash = {
+      enable = mkOption {
+        type = types.bool;
+        default = true;
+        description = "Enable the Ojuny login splash.";
+      };
       showOnRebuild = mkOption {
         type = types.bool;
         default = false;
