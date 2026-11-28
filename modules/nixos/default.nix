@@ -54,6 +54,7 @@
     loginSplash = pkgs.callPackage "${inputs.ojuny-login-splash}/nix/package.nix" {
       assets = loginSplashAssets;
     };
+    loginSplashHelpers = import "${inputs.ojuny-login-splash}/nix/helpers.nix" { inherit pkgs; };
     splashQuit = pkgs.writeShellApplication {
       name = "ojuny-splash-quit";
       runtimeInputs = [
@@ -223,26 +224,6 @@
         before = [ "xdg-desktop-autostart.target" ];
       };
 
-      systemd.user.services.ojuny-login-splash = {
-        description = "Ojuny login splash";
-        partOf = [ "mango-session.target" ];
-        after = [ "graphical-session-pre.target" ];
-        before = [ "xdg-desktop-autostart.target" ];
-        wantedBy = [ "mango-session.target" ];
-        stopIfChanged = false;
-        unitConfig.ConditionPathExists =
-          lib.optionals (!cfg.splash.showOnRebuild) [ "!%t/ojuny-login-splash.started" ]
-          ++ [ "!%t/ojuny-rebuilding" ];
-        serviceConfig = {
-          Type = "exec";
-          ExecStartPre = lib.mkIf (!cfg.splash.showOnRebuild) "${pkgs.coreutils}/bin/touch %t/ojuny-login-splash.started";
-          ExecStart = "${loginSplash}/bin/ojuny-login-splash --seconds ${toString cfg.splash.seconds} --fade-in ${toString cfg.splash.fadeIn} --fade-out ${toString cfg.splash.fadeOut}";
-          ExecStop = "${loginSplash}/bin/ojuny-login-splash --quit";
-          Restart = "no";
-          TimeoutStopSec = 1;
-        };
-      };
-
       systemd.user.targets.graphical-session.unitConfig = {
         StopWhenUnneeded = lib.mkForce false;
         RefuseManualStart = lib.mkForce false;
@@ -316,7 +297,7 @@
         userWallpapers = wallpaperSet.userWallpapers;
       };
 
-      environment.systemPackages = [ ojuny.mango ojuny.mangoWrapper ojuny.snap ojuny.configLinker splashQuit loginSplash ] ++ cfg.defaultApps;
+      environment.systemPackages = [ ojuny.mango ojuny.mangoWrapper ojuny.snap ojuny.configLinker splashQuit loginSplash loginSplashHelpers.start loginSplashHelpers.stop ] ++ cfg.defaultApps;
 
       environment.etc."ojuny/snap.conf".source = snapConfigFile;
 
