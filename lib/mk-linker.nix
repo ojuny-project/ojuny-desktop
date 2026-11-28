@@ -48,10 +48,9 @@ pkgs.writeShellApplication {
       ''}
     }
 
+    seed_only=0
     if [ "''${1:-}" = "--seed" ]; then
-      seed_session
-      mark_changelog_seen
-      exit 0
+      seed_only=1
     fi
 
     legacyConfig="$configHome/DankMaterialShell"
@@ -64,6 +63,11 @@ pkgs.writeShellApplication {
     fi
 
     ${linkCommands}
+    if [ "$seed_only" = "1" ]; then
+      seed_session
+      mark_changelog_seen
+      exit 0
+    fi
     if [ "''${1:-}" = "--links-only" ]; then
       exit 0
     fi

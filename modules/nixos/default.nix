@@ -230,9 +230,9 @@
         before = [ "xdg-desktop-autostart.target" ];
         wantedBy = [ "mango-session.target" ];
         stopIfChanged = false;
-        unitConfig = lib.optionalAttrs (!cfg.splash.showOnRebuild) {
-          ConditionPathExists = "!%t/ojuny-login-splash.started";
-        };
+        unitConfig.ConditionPathExists =
+          lib.optionals (!cfg.splash.showOnRebuild) [ "!%t/ojuny-login-splash.started" ]
+          ++ [ "!%t/ojuny-rebuilding" ];
         serviceConfig = {
           Type = "exec";
           ExecStartPre = lib.mkIf (!cfg.splash.showOnRebuild) "${pkgs.coreutils}/bin/touch %t/ojuny-login-splash.started";
@@ -316,7 +316,7 @@
         userWallpapers = wallpaperSet.userWallpapers;
       };
 
-      environment.systemPackages = [ ojuny.mangoWrapper ojuny.snap ojuny.configLinker splashQuit loginSplash ] ++ cfg.defaultApps;
+      environment.systemPackages = [ ojuny.mango ojuny.mangoWrapper ojuny.snap ojuny.configLinker splashQuit loginSplash ] ++ cfg.defaultApps;
 
       environment.etc."ojuny/snap.conf".source = snapConfigFile;
 

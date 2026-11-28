@@ -103,7 +103,7 @@ let
   };
 in
 {
-  inherit mangoWrapper duxWrapper mangoConfigFile duxConfigDir configLinks configLinker duxSessionFile;
+  inherit mango mangoWrapper duxWrapper mangoConfigFile duxConfigDir configLinks configLinker duxSessionFile;
   dmsWrapper = duxWrapper;
   dmsConfigDir = duxConfigDir;
   dmsSessionFile = duxSessionFile;
