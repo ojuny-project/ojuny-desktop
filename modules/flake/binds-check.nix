@@ -14,7 +14,6 @@
               args = [ ];
               description = "Device bind";
               group = "Test";
-              displayKey = "G1";
             };
             b-chord = {
               modifier = [ "SUPER" ];
@@ -31,7 +30,7 @@
     in
     {
       checks.binds-display-key =
-        assert (builtins.elemAt entries 0).key == "G1";
+        assert (builtins.elemAt entries 0).key == "SUPER+1";
         assert (builtins.elemAt entries 1).key == "SUPER+r";
         pkgs.runCommand "check-ojuny-binds-display-key" { } ''
           touch $out
