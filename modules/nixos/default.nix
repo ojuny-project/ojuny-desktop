@@ -322,7 +322,7 @@
         serviceConfig = {
           Type = "oneshot";
           RemainAfterExit = true;
-          ExecStart = "${ojuny.configLinker}/bin/ojuny-config --seed";
+          ExecStart = "${ojuny.configLinker}/bin/ojuny-config";
         };
         restartTriggers =
           lib.attrValues ojuny.configLinks
