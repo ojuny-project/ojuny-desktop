@@ -3,7 +3,7 @@
   perSystem =
     { lib, pkgs, ... }:
     let
-      bindsLib = import ../../lib/to-binds.nix lib;
+      bindsLib = import ../lib/to-binds.nix lib;
       cheatsheet = bindsLib.toCheatsheet [
         {
           normal = {

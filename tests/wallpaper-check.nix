@@ -3,9 +3,9 @@
   perSystem =
     { pkgs, lib, ... }:
     let
-      stylixColors = import ../../lib/stylix-colors.nix { inherit lib; };
-      wallpaperPresets = import ../../lib/wallpaper-presets.nix;
-      wallpaperSet = import ../../lib/mk-wallpaper-set.nix { inherit lib pkgs; } {
+      stylixColors = import ../lib/stylix-colors.nix { inherit lib; };
+      wallpaperPresets = import ../lib/wallpaper-presets.nix;
+      wallpaperSet = import ../lib/mk-wallpaper-set.nix { inherit lib pkgs; } {
         presets = wallpaperPresets;
         colors = stylixColors.everforestDarkHard;
         userDirectory = null;

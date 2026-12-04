@@ -6,7 +6,7 @@
       sessionFile = pkgs.writeText "ojuny-session-check.json" ''
         {"configVersion":7,"wallpaperPath":"/nix/store/default.png"}
       '';
-      linker = import ../../lib/mk-linker.nix {
+      linker = import ../lib/mk-linker.nix {
         inherit lib pkgs;
         configLinks = { };
         duxSessionFile = sessionFile;
@@ -23,7 +23,7 @@
             mkdir -p "$HOME"
             ${linker}/bin/ojuny-config
             test -f "$HOME/.config/dms/.firstlaunch"
-            ! grep -q 'ojuny-config --seed' ${../nixos/default.nix}
+            ! grep -q 'ojuny-config --seed' ${../modules/nixos/default.nix}
             touch $out
           '';
 

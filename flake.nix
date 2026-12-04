@@ -65,25 +65,40 @@
     };
   };
 
-  outputs = inputs@{ self, flake-parts, nixpkgs, ... }:
+  outputs =
+    inputs@{
+      self,
+      flake-parts,
+      nixpkgs,
+      ...
+    }:
     let
       inherit (nixpkgs) lib;
       inherit (lib.fileset) toList fileFilter;
 
-      isNixModule = file:
-        file.hasExt "nix"
-        && file.name != "flake.nix"
-        && !lib.hasPrefix "_" file.name;
+      isNixModule = file: file.hasExt "nix" && file.name != "flake.nix" && !lib.hasPrefix "_" file.name;
 
       importTree = path: toList (fileFilter isNixModule path);
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = importTree ./modules ++ [
+        ./tests/binds-check.nix
+        ./tests/inventory-checks.nix
+        ./tests/light-nix-defaults.nix
+        ./tests/light-nix-flake.nix
+        ./tests/light-nix-home.nix
+        ./tests/light-nix-lib.nix
+        ./tests/light-nix-options.nix
+        ./tests/light-nix-nixos.nix
+        ./tests/menu-check.nix
+        ./tests/session-check.nix
+        ./tests/snap-check.nix
+        ./tests/wallpaper-check.nix
         inputs.flake-parts.flakeModules.modules
         inputs.home-manager.flakeModules.home-manager
       ];
 
-      systems = nixpkgs.lib.systems.flakeExposed;
+      systems = [ "x86_64-linux" ];
 
       perSystem =
         { pkgs, system, ... }:
@@ -93,6 +108,13 @@
             echo ${self.checks.${system}.wallpaper-set} >/dev/null
             touch $out
           '';
+
+          checks.hydra-jobs =
+            assert builtins.attrNames self.hydraJobs == [ "x86_64-linux" ];
+            assert self.hydraJobs.x86_64-linux ? full;
+            pkgs.runCommand "check-hydra-jobs" { } ''
+              touch $out
+            '';
 
           apps.ci = {
             type = "app";
@@ -109,7 +131,12 @@
         };
 
       flake = {
-        hydraJobs = self.checks;
+        hydraJobs = {
+          x86_64-linux = {
+            full = self.packages.x86_64-linux.default;
+            checks = self.checks.x86_64-linux;
+          };
+        };
 
         nixosModules.default = self.modules.nixos.ojuny-desktop;
         homeManagerModules.default = self.modules.homeManager.ojuny-desktop;

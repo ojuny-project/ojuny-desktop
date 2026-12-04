@@ -3,7 +3,7 @@
   perSystem =
     { lib, pkgs, ... }:
     let
-      menuLib = import ../../lib/dank-menu.nix { inherit lib; };
+      menuLib = import ../lib/dank-menu.nix { inherit lib; };
       menu = {
         learn = {
           icon = "school";
