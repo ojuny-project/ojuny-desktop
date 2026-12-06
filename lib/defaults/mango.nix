@@ -44,7 +44,6 @@ in
     cursor_hide_timeout = 30;
     cursor_hide_on_keypress = 0;
     drag_tile_to_tile = 1;
-    drag_tile_small = 1;
     drag_corner = 0;
     drag_warp_cursor = 1;
     axis_bind_apply_timeout = 100;
