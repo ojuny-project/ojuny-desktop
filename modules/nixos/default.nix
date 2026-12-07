@@ -198,7 +198,7 @@
         }
       );
 
-      desktop.ojuny.dux.barConfigs =
+      desktop.ojuny.dux.barConfigs = lib.mkDefault (
         let
           presetActive = id: id != "none" && cfg.dux.barPreset == id;
         in
@@ -215,7 +215,8 @@
             name = "Custom bar";
             _order = 10;
           };
-        });
+        })
+      );
 
       desktop.ojuny.mango.execOnce = lib.mkAfter [
         "${pkgs.dbus}/bin/dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE NIXOS_OZONE_WL XCURSOR_THEME XCURSOR_SIZE"
