@@ -152,7 +152,6 @@ in
     dwindle_horizontal_split = 1;
     dwindle_vertical_split = 1;
     dwindle_preserve_split = 1;
-    dwindle_smart_resize = 0;
     dwindle_drop_simple_split = 0;
     dwindle_manual_split = 0;
 
