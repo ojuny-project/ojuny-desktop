@@ -11,6 +11,10 @@
 
       systems = [
         "x86_64-linux"
+      ];
+
+      testSystems = [
+        "x86_64-linux"
         "aarch64-linux"
       ];
 
@@ -56,7 +60,7 @@
 
       targetWithChecks = target // {
         checks =
-          parentChecks // lib.genAttrs systems (system: (parentChecks.${system} or { }) // checksFor system);
+          parentChecks // lib.genAttrs testSystems (system: (parentChecks.${system} or { }) // checksFor system);
       };
 
       mkFull =
