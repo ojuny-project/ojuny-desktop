@@ -370,6 +370,9 @@
         }
         // lib.optionalAttrs (options ? stylix) {
           stylix.image = lib.mkIf cfg.stylix.enable (lib.mkDefault stylixWallpaper);
+          stylix.base16Scheme = lib.mkIf cfg.stylix.enable (
+            lib.mkDefault stylixColors.everforestBase16
+          );
         }
       );
     };

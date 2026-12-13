@@ -388,6 +388,7 @@
       }];
     } // lib.optionalAttrs (options ? stylix) {
       stylix.image = lib.mkIf cfg.stylix.enable (lib.mkDefault stylixWallpaper);
+      stylix.base16Scheme = lib.mkIf cfg.stylix.enable (lib.mkDefault stylixColors.everforestBase16);
     } // lib.optionalAttrs (options ? programs.dms-greeter.compositor.customConfig) {
       programs.dms-greeter.compositor.customConfig = lib.concatStringsSep "\n" greeterOutputs;
     });

@@ -22,10 +22,9 @@ nix build .#hydraJobs.x86_64-linux.full
 ```
 
 Use `aarch64-linux` in place of `x86_64-linux` for the other system. An aarch64
-build needs an aarch64 builder in `nix.buildMachines`. The checks aggregate
-also reads derivation outputs during evaluation (IFD), so evaluating
-`ci/checks#hydraJobs.aarch64-linux.full.drvPath` needs an aarch64 builder or an
-aarch64 substituter for the stylix palette and wallpaper derivations.
+build needs an aarch64 builder in `nix.buildMachines`. The checks aggregate can
+be evaluated on an x86_64 host with IFD disabled. Building it still needs an
+aarch64 builder or an aarch64 substituter for the package and check outputs.
 
 ## Test modules
 

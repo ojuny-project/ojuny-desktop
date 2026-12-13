@@ -8,7 +8,7 @@
   duxSearch,
   duxCalendar,
   duxFiles,
-  base16Scheme ? "${pkgs.base16-schemes}/share/themes/everforest-dark-hard.yaml",
+  base16Scheme ? null,
   ...
 }:
 let
@@ -28,7 +28,9 @@ let
   };
   stylixColors = import ../../lib/stylix-colors.nix { inherit lib; };
   base16Lib = inputs.stylix.inputs.base16.lib { inherit pkgs lib; };
-  colors = base16Lib.mkSchemeAttrs base16Scheme;
+  colors = base16Lib.mkSchemeAttrs (
+    if base16Scheme == null then stylixColors.everforestBase16 else base16Scheme
+  );
   wallpaper = "${../../lib/wallpapers/preset-default.png}";
   duxThemeFile = pkgs.writeText "ojuny-dux-theme.json" (
     builtins.toJSON (stylixColors.dankTheme colors)

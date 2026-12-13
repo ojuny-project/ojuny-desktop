@@ -68,7 +68,7 @@ let
   };
 in
 {
-  inherit everforestDarkHard;
+  inherit everforestBase16 everforestDarkHard;
   dankTheme = dankThemeNamed "Stylix";
   fallbackTheme = dankThemeNamed "Everforest Dark Hard" everforestDarkHard;
 
