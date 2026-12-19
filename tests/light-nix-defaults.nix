@@ -135,6 +135,13 @@ let
         && duxDefaults.controlCenterWidgets ? airplaneMode
         && duxDefaults.controlCenterWidgets ? audioOutput
         && duxDefaults.controlCenterWidgets ? audioInput
+        && duxDefaults.controlCenterWidgets.audioOutput.row == 6
+        && duxDefaults.controlCenterWidgets.audioInput.row == 6
+        && (duxDefaults.controlCenterWidgets.audioOutput.page or 0) == 0
+        && (duxDefaults.controlCenterWidgets.audioInput.page or 0) == 0
+        && duxDefaults.controlCenterWidgets.quickTiles.row == 7
+        && duxDefaults.controlCenterWidgets.screenshot.group == "quickTiles"
+        && duxDefaults.controlCenterWidgets.airplaneMode.group == "quickTiles"
         && duxDefaults.settings.controlCenterRows == 0
         && duxDefaults.settings.controlCenterEditLayout == "docked";
     }

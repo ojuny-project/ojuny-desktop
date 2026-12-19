@@ -331,7 +331,7 @@
       enabled = true;
       h = 1;
       instanceId = "quickTiles";
-      row = 6;
+      row = 7;
       small = true;
       w = 8;
       _order = 140;
@@ -380,38 +380,33 @@
       col = 0;
       enabled = true;
       h = 1;
-      page = 1;
-      row = 0;
+      row = 6;
       w = 4;
-      _order = 145;
+      _order = 132;
     };
     audioInput = {
       col = 4;
       enabled = true;
       h = 1;
-      page = 1;
-      row = 0;
+      row = 6;
       w = 4;
-      _order = 155;
+      _order = 134;
     };
     screenshot = {
-      col = 0;
       enabled = true;
+      group = "quickTiles";
       h = 1;
-      page = 1;
-      row = 1;
       small = true;
-      w = 2;
-      _order = 200;
+      w = 1;
+      _order = 172;
     };
     airplaneMode = {
-      col = 2;
       enabled = true;
+      group = "quickTiles";
       h = 1;
-      page = 1;
-      row = 1;
-      w = 2;
-      _order = 210;
+      small = true;
+      w = 1;
+      _order = 174;
     };
   };
   dashCards = {
