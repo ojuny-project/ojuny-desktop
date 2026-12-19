@@ -274,7 +274,7 @@ in
       controlCenterWidgets = mkOption {
         type = types.attrsOf types.toml;
         default = duxDefaults.controlCenterWidgets;
-        description = "Control-center widgets keyed by id. Each entry may set `_order` (int, default 1000).";
+        description = "Control-center widgets keyed by id. Each entry may set `_order` (int, default 1000), `page` (0-based page number, default 0), and `col`, `row`, `w`, `h` placement fields within that page.";
       };
       dashCards = mkOption {
         type = types.attrsOf types.toml;

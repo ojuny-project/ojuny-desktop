@@ -9,7 +9,7 @@ Status: untested. No release tag exists. Applies to commit `34462aa`. The module
 - Nix with flakes enabled.
 - NixOS with the module, or Home Manager on an existing system.
 - A Wayland session. MangoWM is the compositor, so an X11 session does not work.
-- Dux Modular Shell needs `quickshell` 0.3.0 or newer. The flake supplies it, and the wrapper checks the version at build time.
+- Dux Modular Shell and Dux Edit use the separately packaged `dux-qt-runtime` package dependency supplied by their own flake inputs.
 - Stylix is optional. Import the Stylix module before setting `desktop.ojuny.stylix.enable`.
 - Disk and memory use are not measured.
 

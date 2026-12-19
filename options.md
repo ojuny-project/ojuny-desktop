@@ -349,7 +349,7 @@ unfold = "spawn,/path/to/script unfold"
 - `desktop.ojuny.dux.barPreset` (enum, default: `default`) — Active bar preset: `caelestia`, `default`, `goth`, `none`, `sidebar-left`, `sidebar-right`, `simple-bar`, `simple-island`, `status`, `taskbar`, or `custom`. `custom` uses `barConfigs.custom`.
 - `desktop.ojuny.dux.barPresets` (type: attrsOf TOML, default: the bundled presets in `lib/defaults/bar-presets.nix`, internal) — Bar definitions keyed by preset id.
 - `desktop.ojuny.dux.dockConfigs` (type: attrsOf TOML, default per below) — Dock configurations keyed by id.
-- `desktop.ojuny.dux.controlCenterWidgets` (type: attrsOf TOML, default per below) — Control-center widgets keyed by id.
+- `desktop.ojuny.dux.controlCenterWidgets` (type: attrsOf TOML, default per below) — Control-center widgets keyed by id. Each entry may set `_order` (int, default 1000), `page` (0-based page number, default 0), and `col`, `row`, `w`, `h` placement fields within that page.
 - `desktop.ojuny.dux.dashCards` (type: attrsOf TOML, default per below) — Dashboard cards keyed by id.
 - `desktop.ojuny.dux.dashTabs` (type: attrsOf TOML, default per below) — Dashboard tabs keyed by id.
 - `desktop.ojuny.dux.dashOptions` (type: TOML, default per below) — Dashboard options; `weather.widgets` is id-keyed.
@@ -364,11 +364,13 @@ Ordering and shape for the collection options:
 - Nested widget lists (`barConfigs.<id>.leftWidgets`, `barConfigs.<id>.rightWidgets`, `dockConfigs.<id>.widgets`, `dashOptions.weather.widgets`) are also id-keyed attrsets with the same `_order` behaviour.
 - Raw array forms for these keys are ignored when the convenience option is set (the convenience option always wins).
 
-`desktop.ojuny.dux.settings` top-level keys (21):
+`desktop.ojuny.dux.settings` top-level keys (23):
 
 - `animationDuration`
 - `barElevationEnabled`
 - `builtInPluginSettings`
+- `controlCenterEditLayout`
+- `controlCenterRows`
 - `dmsWindowsFloatingSeeded`
 - `launcherStyle`
 - `modalAnimationDuration`

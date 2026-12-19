@@ -867,7 +867,6 @@ in
           inherit lib pkgs;
           mango = pkgs.hello;
           dux = pkgs.hello;
-          quickshell = pkgs.quickshell;
           settings = { };
         }).configLinks;
     in
@@ -899,17 +898,10 @@ in
 
   # INVENTORY: wrapper.2.1
   checks.inventory-wrapper-2-1 = mkEval "wrapper.2.1" (
-    !(builtins.tryEval (
-      builtins.deepSeq
-        (import ../lib/mk-dux-wrapper.nix {
-          inherit lib pkgs;
-          dux = pkgs.hello;
-          quickshell = pkgs.quickshell.overrideAttrs (_: {
-            version = "0.2.0";
-          });
-        }).drvPath
-        true
-    )).success
+    let
+      text = builtins.readFile ../lib/mk-dux-wrapper.nix;
+    in
+    lib.hasInfix "/bin/dms" text && !(lib.hasInfix "quickshell" text)
   );
 
   # INVENTORY: wrapper.4.1

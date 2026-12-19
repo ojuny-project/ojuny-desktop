@@ -32,7 +32,7 @@ The NixOS module writes the values to `/etc/ojuny/snap.conf` and the Home Manage
 ### nixpkgs policy
 - `ojuny-desktop` carries its own `nixpkgs` input and every other input follows it (`dux-shell`, `dux-plugin-registry`, `dux-gop`, `dux-search`, `dux-calendar`, `dux-greeter`, `dux-files`, `mangowm`, `stylix`, `home-manager`).
 - Consumers keep their own `nixpkgs` for system modules, but leave `inputs.ojuny-desktop.inputs.nixpkgs` unfollowed so the Dux Modular Shell stack builds against this flake's pin even when the consumer runs an older nixpkgs.
-- `quickshell` comes from this flake's nixpkgs as well, because Dux Modular Shell 2.0 requires 0.3.0 or newer; the wrapper asserts the version.
+- Dux Modular Shell and Dux Edit consume `dux-qt-runtime` as a separately packaged common dependency through their own flake inputs; this flake does not add a runtime input or assert a quickshell version.
 - No cross-repo lock syncing: each flake resolves one `nixpkgs` node through `inputs.nixpkgs.follows`, so a single `nix flake update nixpkgs` in the repo that owns the pin is the only bump.
 
 ## Option schema
@@ -60,7 +60,7 @@ The NixOS module writes the values to `/etc/ojuny/snap.conf` and the Home Manage
 - `lib/to-binds.nix`: converts bind groups to Dux Modular Shell cheatsheet JSON and to TOML bind tables
 - `lib/mk-ojuny.nix`: builds `mangoConfigFile`, `duxConfigDir`, `configLinks`, `configLinker`, `duxWrapper` (installed as `dms`) from settings; symlinks enabled plugins
 - `lib/mk-linker.nix`: writes `ojuny-config`, which links `configLinks` into the user config directory, seeds `session.json` (also through `--seed`), touches the Dux Modular Shell first-launch marker, and clears a stale `~/.config/DankMaterialShell` symlink without fighting the upstream `DankMaterialShell -> dms` migration
-- `lib/mk-mango-wrapper.nix`, `lib/mk-dux-wrapper.nix`: wrapper derivations (mango runs `ojuny-config --links-only` then gets the stable `-c` path; the Dux Modular Shell wrapper seeds `session.json` on `dms run` before starting the shell, supplies the Dux Modular Shell runtime PATH, and asserts quickshell >= 0.3.0)
+- `lib/mk-mango-wrapper.nix`, `lib/mk-dux-wrapper.nix`: wrapper derivations (mango runs `ojuny-config --links-only` then gets the stable `-c` path; the Dux Modular Shell wrapper seeds `session.json` on `dms run` before starting the shell and supplies the Dux Modular Shell runtime PATH; `dux-qt-runtime` is supplied by the Dux flake inputs as a separate common dependency)
 - `lib/file-manager.nix`: resolves the file manager package, desktop id, keybind command, MIME defaults, and portal flag
 - `lib/mk-ghostty-config.nix`: renders the ojuny Ghostty settings and base16 palette into a store config
 - `lib/mk-ghostty-wrapper.nix`: builds `ojuny-ghostty`, which loads the generated config before the user's Ghostty config so user values win

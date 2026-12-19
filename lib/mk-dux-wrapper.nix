@@ -1,10 +1,8 @@
-{ lib, pkgs, dux, quickshell ? pkgs.quickshell, configLinker ? null }:
-assert lib.versionAtLeast quickshell.version "0.3.0";
+{ lib, pkgs, dux, configLinker ? null }:
 pkgs.writeShellApplication {
   name = "dms";
   runtimeInputs = [
     dux
-    quickshell
     pkgs.shared-mime-info
     pkgs.glib
     pkgs.networkmanager

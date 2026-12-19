@@ -128,7 +128,15 @@ let
     {
       n = 18;
       count = 3;
-      cond = duxDefaults.controlCenterWidgets ? user && duxDefaults.controlCenterWidgets ? quickTiles;
+      cond =
+        duxDefaults.controlCenterWidgets ? user
+        && duxDefaults.controlCenterWidgets ? quickTiles
+        && duxDefaults.controlCenterWidgets ? screenshot
+        && duxDefaults.controlCenterWidgets ? airplaneMode
+        && duxDefaults.controlCenterWidgets ? audioOutput
+        && duxDefaults.controlCenterWidgets ? audioInput
+        && duxDefaults.settings.controlCenterRows == 0
+        && duxDefaults.settings.controlCenterEditLayout == "docked";
     }
     {
       n = 19;

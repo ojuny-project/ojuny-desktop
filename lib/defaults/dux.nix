@@ -8,6 +8,8 @@
     animationDuration = 350;
     barElevationEnabled = false;
     controlCenterColumns = 8;
+    controlCenterEditLayout = "docked";
+    controlCenterRows = 0;
     builtInPluginSettings = {
       dms_clipboard_search = {
         trigger = "cb";
@@ -373,6 +375,43 @@
       small = true;
       w = 1;
       _order = 190;
+    };
+    audioOutput = {
+      col = 0;
+      enabled = true;
+      h = 1;
+      page = 1;
+      row = 0;
+      w = 4;
+      _order = 145;
+    };
+    audioInput = {
+      col = 4;
+      enabled = true;
+      h = 1;
+      page = 1;
+      row = 0;
+      w = 4;
+      _order = 155;
+    };
+    screenshot = {
+      col = 0;
+      enabled = true;
+      h = 1;
+      page = 1;
+      row = 1;
+      small = true;
+      w = 2;
+      _order = 200;
+    };
+    airplaneMode = {
+      col = 2;
+      enabled = true;
+      h = 1;
+      page = 1;
+      row = 1;
+      w = 2;
+      _order = 210;
     };
   };
   dashCards = {

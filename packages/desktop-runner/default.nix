@@ -45,7 +45,6 @@ let
     inherit lib pkgs;
     mango = mangowm;
     dux = inputs.dux-shell.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    quickshell = inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.quickshell;
     settings = {
       mango = mangoDefaults // {
         global = mangoDefaults.global // stylixColors.mangoColors colors;
@@ -99,6 +98,8 @@ pkgs.writeShellApplication {
       export GBM_BACKENDS_PATH="${pkgs.mesa}/lib/gbm''${GBM_BACKENDS_PATH:+:$GBM_BACKENDS_PATH}"
       export LIBGL_DRIVERS_PATH="${pkgs.mesa}/lib/dri''${LIBGL_DRIVERS_PATH:+:$LIBGL_DRIVERS_PATH}"
       export LIBGL_ALWAYS_SOFTWARE="''${LIBGL_ALWAYS_SOFTWARE:-1}"
+      export QSG_RHI_BACKEND=opengl
+      export QS_RENDER_THREAD=0
     fi
 
     install -d -m 0755 "$XDG_CONFIG_HOME/ghostty"
