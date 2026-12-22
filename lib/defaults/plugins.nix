@@ -53,7 +53,7 @@ let
         rebuildCommand = [
           "sh"
           "-c"
-          "sudo nixos-rebuild switch --flake .#$(hostname)"
+          "sudo ojuny rebuild"
         ];
       };
     };
