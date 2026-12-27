@@ -799,16 +799,6 @@ in
           _order = 10;
         };
       };
-      centerWidgets = [
-        {
-          id = "runningApps";
-          enabled = true;
-          runningAppsCompactMode = false;
-          runningAppsGroupByApp = true;
-          runningAppsCurrentWorkspace = true;
-          runningAppsCurrentMonitor = true;
-        }
-      ];
       rightWidgets = {
         controlCenterButton = {
           enabled = true;
@@ -853,14 +843,14 @@ in
       hoverPopouts = true;
       iconScale = 0.9;
       innerPadding = 0;
-      island = false;
+      island = true;
       islandCompactThickness = 31;
       islandHoverCloseDelay = 300;
       islandHoverOpenDelay = 500;
       islandOuterGap = 3;
-      islandSatelliteBackground = false;
+      islandSatelliteBackground = true;
       islandSatelliteGap = 4;
-      islandSatelliteGothCorners = false;
+      islandSatelliteGothCorners = true;
       islandSpringDamping = 47;
       islandSpringMass = 2;
       islandSpringStiffness = 760;
@@ -889,6 +879,52 @@ in
       widgetPadding = 0;
       widgetStyle = "segments";
       widgetTransparency = 1;
+      islandHomeLayout = [
+        {
+          id = "media";
+          enabled = false;
+        }
+        {
+          id = "notifications";
+          enabled = false;
+        }
+        {
+          id = "weather";
+          enabled = false;
+        }
+        {
+          id = "clock";
+          enabled = false;
+        }
+        {
+          id = "volume";
+          enabled = false;
+        }
+        {
+          id = "brightness";
+          enabled = false;
+        }
+        {
+          id = "status";
+          enabled = false;
+        }
+        {
+          id = "workspaces";
+          enabled = false;
+        }
+        {
+          id = "privacy";
+          enabled = false;
+        }
+        {  
+          id = "keyboardLayout";
+          enabled = false;
+        }
+        {
+          id = "tray";
+          enabled = false;
+        }
+      ];
     };
 
     simple-island = {
