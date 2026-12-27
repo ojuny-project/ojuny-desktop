@@ -553,9 +553,12 @@ in
 
   # INVENTORY: nixos.22.2
   checks.inventory-nixos-22-2 = mkEval "nixos.22.2" (
-    lib.hasSuffix "dfiles run --session --hidden --keep-running" cfg.systemd.user.services.dfiles.serviceConfig.ExecStart
-    && cfg.systemd.user.services.dfiles.serviceConfig.Restart == "on-failure"
-    && cfg.systemd.user.services.dfiles.serviceConfig.RestartSec == 2
+    let
+      duxFile = inputs.dux-files.packages.${system}.default;
+    in
+    builtins.elem duxFile cfg.systemd.packages
+    && builtins.elem duxFile portalOffCfg.systemd.packages
+    && !(cfg.systemd.user.services.dfiles.serviceConfig ? ExecStart)
   );
 
   # INVENTORY: nixos.22.3

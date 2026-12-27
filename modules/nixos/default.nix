@@ -350,6 +350,10 @@
         };
       };
 
+      systemd.packages = lib.mkIf (cfg.fileManager.enable && cfg.fileManager.package == "dux-files") [ duxFiles ];
+
+      # dux-files ships its own user unit with ExecStart; this drop-in only adds
+      # the lifecycle flags so both definitions do not contribute ExecStart.
       systemd.user.services.dfiles = lib.mkIf (cfg.fileManager.enable && cfg.fileManager.package == "dux-files") {
         description = "Dux Files";
         documentation = [ "https://github.com/duxlabs-dev/dux-files" ];
@@ -358,13 +362,6 @@
         wantedBy = [ "graphical-session.target" ];
         stopIfChanged = false;
         restartIfChanged = false;
-        serviceConfig = {
-          Type = "simple";
-          ExecStart = "${duxFiles}/bin/dfiles run --session --hidden --keep-running";
-          Restart = "on-failure";
-          RestartSec = 2;
-          Slice = "app.slice";
-        };
       };
 
       security.polkit.enable = lib.mkDefault true;
