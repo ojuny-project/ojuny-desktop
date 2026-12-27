@@ -458,11 +458,11 @@ in
           _order = 10;
         };
 
-        runningApps = {
+        appsDock = {
           enabled = true;
+          appsDockHideIndicators = false;
+          barShowOverflowBadge = true;
           runningAppsCompactMode = false;
-          runningAppsGroupByApp = false;
-          runningAppsCurrentMonitor = true;
           _order = 20;
         };
       };
